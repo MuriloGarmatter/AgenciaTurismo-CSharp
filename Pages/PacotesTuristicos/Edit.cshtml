@@ -1,0 +1,62 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_PacotesTuristicos.EditModel
+
+@{
+    ViewData["Title"] = "Editar Pacote";
+}
+
+<h1>Editar Pacote</h1>
+
+<h4>Pacote Turístico</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PacoteTuristico.Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.Titulo" class="control-label">Título</label>
+                <input asp-for="PacoteTuristico.Titulo" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.Titulo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.DataInicio" class="control-label">Data de Início</label>
+                <input asp-for="PacoteTuristico.DataInicio" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.DataInicio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.CapacidadeMaxima" class="control-label">Capacidade Máxima</label>
+                <input asp-for="PacoteTuristico.CapacidadeMaxima" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.CapacidadeMaxima" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.Preco" class="control-label">Preço</label>
+                <input asp-for="PacoteTuristico.Preco" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.Preco" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label font-weight-bold">Cidades de Destino</label>
+                <select name="SelectedCidadesIds" class="form-select" multiple
+                        asp-items="Model.CidadesOptions" style="height: 150px;">
+                </select>
+                <small class="text-muted d-block">Segure <strong>Ctrl</strong> para selecionar mais de uma cidade.</small>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Salvar Alterações" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-secondary ms-2">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,17 @@
+﻿@page "{id:int}"
+@model GerenciamentoAgenciaTurismo.Pages.ReservaDetailsModel
+
+<h2>Detalhes da Reserva</h2>
+
+@if (Model.Reserva == null)
+{
+    <p>Reserva não encontrada.</p>
+}
+else
+{
+    <div>
+        <p><strong>Cliente:</strong> @Model.Reserva.Cliente.Nome</p>
+        <p><strong>Pacote:</strong> @Model.Reserva.PacoteTuristico.Titulo</p>
+        <p><strong>Data:</strong> @Model.Reserva.DataReserva.ToString("dd/MM/yyyy")</p>
+    </div>
+}

@@ -1,0 +1,42 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_CidadesDestino.EditModel
+
+@{
+    ViewData["Title"] = "Editar Cidade";
+}
+
+<h1>Editar Cidade</h1>
+
+<h4>Cidade de Destino</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="CidadeDestino.Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="CidadeDestino.Nome" class="control-label">Nome da Cidade</label>
+                <input asp-for="CidadeDestino.Nome" class="form-control" />
+                <span asp-validation-for="CidadeDestino.Nome" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CidadeDestino.PaisDestinoId" class="control-label">País</label>
+                <select asp-for="CidadeDestino.PaisDestinoId" class="form-control" asp-items="ViewBag.PaisDestinoId"></select>
+                <span asp-validation-for="CidadeDestino.PaisDestinoId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Salvar Alterações" class="btn btn-primary" />
+                <a asp-page="./Index" class="btn btn-secondary ms-2">Voltar para a Lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

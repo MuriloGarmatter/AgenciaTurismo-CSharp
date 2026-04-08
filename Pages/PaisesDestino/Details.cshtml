@@ -1,0 +1,26 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_PaisesDestino.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes do País";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white text-center">
+                    <h3 class="h5 mb-0">Dados do País</h3>
+                </div>
+                <div class="card-body p-5 text-center">
+                    <h6 class="text-muted text-uppercase small mb-2">Nome do País Destino</h6>
+                    <h2 class="display-6 fw-bold text-dark">@Html.DisplayFor(model => model.PaisDestino.Nome)</h2>
+                </div>
+                <div class="card-footer bg-light p-3 d-flex justify-content-between">
+                    <a asp-page="./Index" class="btn btn-outline-secondary">Voltar</a>
+                    <a asp-page="./Edit" asp-route-id="@Model.PaisDestino.Id" class="btn btn-warning px-4">Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

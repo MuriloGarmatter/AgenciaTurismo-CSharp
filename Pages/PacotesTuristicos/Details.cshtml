@@ -1,0 +1,63 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_PacotesTuristicos.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes do Pacote";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white">
+                    <h3 class="h5 mb-0">Detalhes do Pacote Turístico</h3>
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row">
+                        <dt class="col-sm-4 text-muted">Título do Pacote:</dt>
+                        <dd class="col-sm-8 fw-bold fs-5 text-primary">
+                            @Html.DisplayFor(model => model.PacoteTuristico.Titulo)
+                        </dd>
+
+                        <hr class="my-3 text-light">
+
+                        <dt class="col-sm-4 text-muted">Data de Início:</dt>
+                        <dd class="col-sm-8">
+                            <i class="bi bi-calendar-event"></i> @Model.PacoteTuristico.DataInicio.ToString("dd/MM/yyyy")
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted mt-2">Capacidade:</dt>
+                        <dd class="col-sm-8 mt-2">
+                            @Html.DisplayFor(model => model.PacoteTuristico.CapacidadeMaxima) pessoas
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted mt-2">Preço Individual:</dt>
+                        <dd class="col-sm-8 mt-2 text-success fw-bold fs-5">
+                            @Model.PacoteTuristico.Preco.ToString("C")
+                        </dd>
+
+                        <hr class="my-3 text-light">
+                        <dt class="col-sm-4 text-muted mt-2">Cidades de Destino:</dt>
+                        <dd class="col-sm-8 mt-2">
+                            @if (Model.PacoteTuristico.CidadesDestino != null && Model.PacoteTuristico.CidadesDestino.Any())
+                            {
+                                @foreach (var cidade in Model.PacoteTuristico.CidadesDestino)
+                                {
+                                    <span class="badge bg-secondary me-1">@cidade.Nome</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">Nenhum destino vinculado</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-light p-3 d-flex justify-content-between">
+                    <a asp-page="./Index" class="btn btn-outline-secondary">Voltar para a Lista</a>
+                    <a asp-page="./Edit" asp-route-id="@Model.PacoteTuristico.Id" class="btn btn-warning px-4">Editar Pacote</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

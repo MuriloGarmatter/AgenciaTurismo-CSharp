@@ -1,0 +1,53 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_CidadesDestino.IndexModel
+
+@{
+    ViewData["Title"] = "Cidades de Destino";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Cidades de Destino</h1>
+        <p>
+            <a asp-page="Create" class="btn btn-primary shadow-sm">Cadastrar Nova Cidade</a>
+        </p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="px-4">
+                            @Html.DisplayNameFor(model => model.CidadeDestino[0].Nome)
+                        </th>
+                        <th>
+                            País
+                        </th>
+                        <th class="text-center" style="width: 250px;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.CidadeDestino)
+                    {
+                        <tr>
+                            <td class="px-4">
+                                <strong>@Html.DisplayFor(modelItem => item.Nome)</strong>
+                            </td>
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    @(item.Pais?.Nome ?? "Sem País")
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                                <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white mx-1">Detalhes</a>
+                                <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

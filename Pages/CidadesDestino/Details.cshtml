@@ -1,0 +1,37 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_CidadesDestino.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes da Cidade";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header bg-info text-white">
+                    <h3 class="h5 mb-0">Informações da Cidade</h3>
+                </div>
+                <div class="card-body p-4">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">Cidade:</dt>
+                        <dd class="col-sm-8 fs-5 fw-bold text-dark">
+                            @Html.DisplayFor(model => model.CidadeDestino.Nome)
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted mt-3">País:</dt>
+                        <dd class="col-sm-8 mt-3">
+                            <span class="badge bg-secondary fs-6">
+                                @(Model.CidadeDestino.Pais?.Nome ?? "Não informado")
+                            </span>
+                        </dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-light p-3 d-flex justify-content-between">
+                    <a asp-page="./Index" class="btn btn-outline-secondary px-4">Voltar</a>
+                    <a asp-page="./Edit" asp-route-id="@Model.CidadeDestino.Id" class="btn btn-warning px-4">Editar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+﻿@page
+@model GerenciamentoAgenciaTurismo.Pages.CreatePacoteTuristicoModel
+
+<h2>Criar Pacote Turístico</h2>
+
+<form method="post">
+    <div>
+        <label>Título:</label>
+        <input asp-for="Pacote.Titulo" />
+        <span asp-validation-for="Pacote.Titulo"></span>
+    </div>
+
+    <button type="submit">Salvar</button>
+</form>

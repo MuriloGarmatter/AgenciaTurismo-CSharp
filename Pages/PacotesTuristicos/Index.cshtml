@@ -1,0 +1,61 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_PacotesTuristicos.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Criar Novo Pacote</a>
+</p>
+<table class="table table-striped table-hover table-bordered mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Título</th>
+            <th>Data de Início</th>
+            <th>Capacidade Máxima</th>
+            <th class="text-center">Ocupadas</th>
+            <th class="text-center">Disponíveis</th>
+            <th>Preço</th>
+            <th class="text-center">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.PacoteTuristico)
+        {
+            var vagasOcupadas = item.Reservas?.Count ?? 0;
+            var vagasDisponiveis = item.CapacidadeMaxima - vagasOcupadas;
+
+            <tr>
+                <td class="align-middle">@Html.DisplayFor(modelItem => item.Titulo)</td>
+
+                <td class="align-middle">@item.DataInicio.ToString("dd/MM/yyyy")</td>
+
+                <td class="align-middle text-center">@Html.DisplayFor(modelItem => item.CapacidadeMaxima)</td>
+
+                <td class="align-middle text-center">@vagasOcupadas</td>
+
+                <td class="align-middle text-center">
+                    @if (vagasDisponiveis > 0)
+                    {
+                        <span class="badge bg-success" style="font-size: 0.9em;">@vagasDisponiveis vagas</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger" style="font-size: 0.9em;">Esgotado</span>
+                    }
+                </td>
+
+                <td class="align-middle">@item.Preco.ToString("C")</td>
+
+                <td class="text-center align-middle">
+                    <a asp-page="./Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-page="./Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Detalhes</a>
+                    <a asp-page="./Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

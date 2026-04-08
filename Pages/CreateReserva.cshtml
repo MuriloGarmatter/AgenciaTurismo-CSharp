@@ -1,0 +1,117 @@
+﻿@page
+@model GerenciamentoAgenciaTurismo.Pages.CreateReservaModel
+
+@{
+    ViewData["Title"] = "Efetuar Reserva";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="h5 mb-0">Nova Reserva</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReservaInput.NomeCliente" class="form-label font-weight-bold">Nome do Cliente:</label>
+                            <input asp-for="ReservaInput.NomeCliente" class="form-control" placeholder="Digite o nome completo" />
+                            <span asp-validation-for="ReservaInput.NomeCliente" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReservaInput.EmailCliente" class="form-label font-weight-bold">E-mail do Cliente:</label>
+                            <input asp-for="ReservaInput.EmailCliente" class="form-control" placeholder="exemplo@email.com" />
+                            <span asp-validation-for="ReservaInput.EmailCliente" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReservaInput.PacoteId" class="form-label font-weight-bold">ID do Pacote:</label>
+                            <input asp-for="ReservaInput.PacoteId" class="form-control" type="number" placeholder="Consulte o ID na tabela ao lado" />
+                            <span asp-validation-for="ReservaInput.PacoteId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success">Confirmar Reserva</button>
+                            <a asp-page="/Index" class="btn btn-outline-secondary mt-2">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h3 class="h5 mb-0">Pacotes Disponíveis (Consulta de ID)</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle border">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 60px;">ID</th>
+                                <th>Pacote e Destinos</th>
+                                <th>Data Início</th>
+                                <th class="text-center">Totais</th>
+                                <th class="text-center">Disponíveis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var pacote in Model.PacotesDisponiveis)
+                            {
+                                var vagasOcupadas = pacote.Reservas?.Count(r => !r.IsDeleted) ?? 0;
+                                var vagasDisponiveis = pacote.CapacidadeMaxima - vagasOcupadas;
+
+                                <tr>
+                                    <td><strong class="text-primary">@pacote.Id</strong></td>
+                                    <td>
+                                        <strong>@pacote.Titulo</strong><br />
+                                        <small class="text-muted">
+                                            <strong>Destinos:</strong>
+                                            @if (pacote.CidadesDestino != null && pacote.CidadesDestino.Any())
+                                            {
+                                                @string.Join(" | ", pacote.CidadesDestino.Select(c => $"{c.Nome}, {c.Pais?.Nome ?? "N/A"}"))
+                                            }
+                                            else
+                                            {
+                                                <span>Nenhum destino associado</span>
+                                            }
+                                        </small>
+                                    </td>
+                                    <td>@pacote.DataInicio.ToShortDateString()</td>
+                                    <td class="text-center">@pacote.CapacidadeMaxima</td>
+
+                                    <td class="text-center">
+                                        @if (vagasDisponiveis > 0)
+                                        {
+                                            <span class="badge bg-success">@vagasDisponiveis vagas</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Esgotado</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.PacotesDisponiveis.Any())
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted p-4">Nenhum pacote futuro disponível para reserva.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

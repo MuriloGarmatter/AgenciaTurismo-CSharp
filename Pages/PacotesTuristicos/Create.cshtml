@@ -1,0 +1,48 @@
+@page
+@model GerenciamentoAgenciaTurismo.Pages_PacotesTuristicos.CreateModel
+
+@{
+    ViewData["Title"] = "Criar Pacote";
+}
+
+<h1>Criar Novo Pacote</h1>
+
+<h4>Pacote Turístico</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.Titulo" class="control-label">Título</label>
+                <input asp-for="PacoteTuristico.Titulo" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.Titulo" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.DataInicio" class="control-label">Data de Início</label>
+                <input asp-for="PacoteTuristico.DataInicio" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.DataInicio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.CapacidadeMaxima" class="control-label">Capacidade Máxima</label>
+                <input asp-for="PacoteTuristico.CapacidadeMaxima" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.CapacidadeMaxima" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PacoteTuristico.Preco" class="control-label">Preço</label>
+                <input asp-for="PacoteTuristico.Preco" class="form-control" />
+                <span asp-validation-for="PacoteTuristico.Preco" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Criar Pacote" class="btn btn-success" />
+                <a asp-page="Index" class="btn btn-secondary ms-2">Voltar para a Lista</a>
+            </div>
+        </form>
+    </div>
+</div>
+
